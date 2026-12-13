@@ -1,0 +1,5 @@
+/data/* -text
+/docs/PROTOCOL.md -text
+/research/* -text
+*.pdf binary
+*.pptx binary

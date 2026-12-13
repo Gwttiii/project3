@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>质量价值能改善低市净率策略吗？｜项目三 · V3</title>
+<style>
+:root{--ink:#143044;--teal:#00695f;--rust:#a3431e;--muted:#486274;--line:#ccd9db}
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:var(--ink);font:16px/1.75 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:2;background:#102e41;color:white}nav div{display:flex;align-items:center;gap:22px;margin:auto;max-width:1000px;padding:12px 20px}
+nav a{color:#d8f1ee;font-size:14px;text-decoration:none}nav b{margin-right:auto}
+article{margin:26px auto;background:white;width:min(1000px,96%);padding:40px 6% 38px;scroll-margin-top:70px}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13px;color:var(--muted)}
+header b,strong{color:var(--teal)}h1,h2,h3{line-height:1.4;margin:18px 0 10px;letter-spacing:-.025em}
+h1{font-size:clamp(26px,3.6vw,39px)}h2{font-size:clamp(23px,3vw,31px)}h3{font-size:19px;margin-top:25px}
+p{margin:10px 0 14px}.intro{color:var(--muted);font-size:17px}.em{border-left:3px solid #078673;padding:11px 16px;background:#edf7f4;margin:18px 0}
+small,footer{display:block;font-size:13px;color:var(--muted);line-height:1.64;margin-top:9px}footer{border-top:1px solid var(--line);border-bottom:0;padding-top:12px;margin-top:22px}
+.wide{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line)}th{background:#183a4c;color:white;font-weight:500}td:first-child,th:first-child{text-align:left}
+.focus{background:#e7f5f3;color:#005c53;font-weight:bold}
+#ui,.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}select{font:inherit;border:1px solid #94a9b4;border-radius:4px;color:var(--ink);padding:4px 10px;background:white}
+#ui{margin:12px 0}.legend{margin:12px 0 4px}.legend b:before{content:"";display:inline-block;width:20px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+#plot{width:100%;height:250px;display:block;touch-action:pan-y}#readout{font-size:14px;color:var(--muted);min-height:25px}
+.print{display:none}
+@media(max-width:740px){body{font-size:15px}nav div{gap:15px;padding:10px}nav b{display:none}article{padding:18px 13px;margin:12px auto}header{font-size:11px}.intro{font-size:15px}th,td{padding:6px 8px;font-size:13px}.legend{font-size:12px;gap:9px}#plot{height:218px}#readout{font-size:12px}#ui{font-size:13px}}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font:10.6pt/1.66 "Microsoft YaHei",sans-serif}article{position:relative;height:297mm;width:210mm;padding:13mm 15mm 16mm;margin:0;break-after:page}article:last-of-type{break-after:auto}nav,#ui,#readout{display:none}.print{display:block}header{font-size:9pt;padding-bottom:8px}footer{position:absolute;left:15mm;right:15mm;bottom:10mm;margin:0;padding-top:8px}h1,h2{font-size:19pt;margin-top:17px}h3{font-size:12.7pt;margin:20px 0 8px}.intro{font-size:11pt}p{margin:9px 0}.em{margin:14px 0;padding:10px 13px}.wide{overflow:visible;margin:11px 0}table{font-size:9.35pt}td,th{padding:6px 7px}small,footer,.legend{font-size:9pt}#plot{height:205px}.legend{margin:7px 0}#tests td,#tests th{padding:3.5px 6px;line-height:1.37}#tests h3{margin-top:14px}#tests .wide{margin:8px 0}#plot{outline:none;height:226px}}
+</style></head><body>
+<nav><div><b>项目三　/　质量价值实验</b><a href="#main">结果</a><a href="#selection">选股</a><a href="#loss">回撤归因</a><a href="#tests">稳健性</a></div></nav>
+<article id="main"><header><b>大数据分析　/　项目三　·　质量价值实验 V3</b><span>2026.12.13　　01 / 04</span></header>
+<h1>选到增长更快的公司，组合表现就更好吗？</h1>
+<p class="intro">在同一批可交易股票中，质量价值组选中了盈利能力更强的公司，但承受了更深的回撤。加入地缘风险筛选后，质量价值组合的最大回撤中位数减少了 <strong>13.51 个百分点</strong>，仍高于低市净率加地缘筛选组。</p>
+@PERF@
+<small>表 1　2018 年 8 月 1 日至 2026 年 10 月 8 日，98 个持有期、1,983 个交易日，已计交易费用。B 和 D 均为 12 种定义的逐列中位数，各对应 6 条不同的目标持股路径。最大回撤以正数表示，越小越好。</small>
+<h3>同一段行情下的组合路径</h3>
+<div id="ui"><label>指标　<select id="mode"><option value="dd">从峰值回落</option><option value="nav">费后净值</option></select></label><label>地缘评分口径　<select id="branch">@CHOICE@</select></label><label><input type="checkbox" id="alt"> 加低波对照 G</label></div>
+<div class="legend" id="legend"></div>
+<canvas id="plot" tabindex="0" role="img" aria-label="持仓路径的回撤或净值比较，可用左右键选日期"></canvas>
+<div id="readout" aria-live="polite"></div>
+<small class="print">图 1　基准事件日、无填补口径下的回撤路径。纵轴为净值相对此前高点的变动，越靠下表示跌幅越大。</small>
+<small>图中每条线均为实际模拟路径。B 和 D 使用相同的事件日与填补规则。表中的中位数无法直接构成一条可持有的组合路径。</small>
+<div class="em"><strong>主要判断　</strong>在本次共同样本的四组主比较中，B 的年化收益中位数最高、最大回撤中位数最小。D 相比 C 有所改善，但不能据此认定质量价值规则优于传统低 PB，或地缘筛选能稳定减少损失。</div>
+<p>本次把 A 和 B 也限制在有连续年报的公司中，所有组同步调整持股数量。原 98 期基线单独复算通过。两版样本和持股数不同，不能把 V2 的纯价值结果直接当作本表 A 组。</p><p>想了解质量与增长有没有单独贡献，可以比较第 4 页的 E、F 与 C。加入质量与增长后，C 比仅按 PB 和 PE 选股的 E 年化高 0.68 个百分点，最大回撤却加深了 24.30 个百分点。</p>
+<footer>数据来自校内 CSMAR 导出、全球 GPR 历史快照及既有政策事件记录。历史模拟用于课程研究。</footer></article>
+<article id="selection"><header><b>选股方法　/　估值、盈利质量与成长</b><span>项目三　·　V3　　02 / 04</span></header>
+<h2>让估值占一半，另一半看盈利质量和增长</h2>
+<p>低 PB 可能反映资产便宜，也可能反映盈利能力不足。为保留价值投资约束，先比较股价相对每股净资产和每股收益的高低，再在估值较低的公司中寻找盈利好、增长快的候选。</p>
+<h3>同一月份、同一股票池，先把各项指标换成百分位</h3>
+<p><strong>估值 50%　</strong>市净率 PB 和市盈率 PE 各占一半，越低分越高。<br>
+<strong>质量 25%　</strong>净资产收益率、总资产收益率、经营净现金流与平均总资产之比等权。<br>
+<strong>增长 25%　</strong>营业总收入同比和净利润增量占上年末总资产的比例等权。后者避免用很小或负的上年利润作分母。三个权重是本次检验的假设，没有按新回测结果调整。</p>
+<p>A、B 取 PB 最低的 30%，按 PB 从小到大选。C、D 取估值分最高的 30%，按综合分从大到小选。B、D 在各自候选中先排除地缘风险分位高于 70% 的股票。地缘分数沿用境外收入、既往政策受损和全球风险敏感度等权、再扣除市值、PB、波动和动量的线性影响的代理指标。</p>
+<h3>筛选提升了入选公司的历史盈利和增速</h3>
+@PROFILE@
+<small>表 2　每月按目标名单取公司中位数，再跨月取中位数，B 和 D 最后在口径间取中位数。已披露增速使用选股时可用的年报。现金流为经营活动现金流量净额。表中 PB 和 PE 单位为倍。</small>
+<div class="em"><strong>隔年核对　</strong>选股后再看下一完整自然年度的营收，C 的增速为 5.84%，高于 A 的 3.69%。加入地缘筛选后的 D 只有 2.16%。筛选可能伴随成长性损失，但这些差异不能证明地缘暴露造成了增长变化。</div>
+<small>次年增长仅作事后检查。取 2018 年 7 月至 2024 年 12 月的 78 期目标名单，比较次年与当年全年营收，使用截至 2026 年 10 月末可用的合并年报。每条路径有 1,895 个目标股票月，其中 A、B 可比 1,891 个，C、D 可比 1,895 个。同一家公司可能重复出现，不作独立样本推断。</small>
+<h3>怎样处理缺失和交易限制</h3>
+<p>原 53,306 个候选股票月中有 49,678 个满足年报要求，涉及 1,508 家公司。仅取当时已过公告及已知更正可用日、距报告期末不超过 18 个月的最新完整年度配对。月末发出信号，下一交易日收盘按等权目标模拟成交。主配置 91 期目标 25 只，另 7 期各组共同缩至 15 至 21 只。买卖单边各收 0.20%，考虑涨跌停、无成交及未完成委托重试。</p>
+<footer>数据来自 CSMAR 月度估值、合并资产负债表、利润表、现金流量表及公告记录。具体计算规则见随包方法说明。</footer></article>
+<article id="loss"><header><b>回撤归因　/　比较完全相同的日期</b><span>项目三　·　V3　　03 / 04</span></header>
+<h2>质量价值组合在 2022 年至 2024 年的下跌中损失最重</h2>
+<p>质量价值组 C 在 2022 年 1 月 17 日达到阶段高点，2024 年 2 月 5 日触底，直到 2025 年 8 月 25 日才收复高点。固定这 499 个交易日，观察各组在同一时段的表现。</p>
+@WINDOW@
+<small>表 3　以每组在 C 高点日的收盘净值为基数，扣除之后至谷底日的交易费用。B、D 各列取中位数，分项未必可直接相减。A、B 在此处的区间损益与它们各自的最大回撤含义不同。</small>
+<div class="em"><strong>两个差额回答不同问题　</strong>在 C 的下跌区间内，D 少跌 14.32 个百分点。如果让每组自行寻找整段历史最深的跌幅，D 的最大回撤中位数比 C 小 13.51 个百分点。</div>
+<h3>哪几类持仓拖累了 C？</h3>
+@IND@
+<small>表 4　逐日按前收盘持仓乘以含分红收益，再除以高点日净值，分行业加总。行业按该持仓日之前或当天最近的形成月记录匹配。表内只列亏损最大的四个行业，未拆分交易费用。四舍五入后合计可能有尾差。</small>
+<p>四个行业合计占用约一半仓位，贡献了约 29.09 个百分点的损失。交易费合计约 1.51 个百分点。这解释了损益主要来自哪些持仓，无法证明行业下跌由关税或其他政策引起。</p>
+<h3>是否恰好买在盈利高点？</h3>
+<p>在这一时段入选、当时利润增长且在谷底前能看到下一份年报的记录里，C 有 36 / 70 个公司年度随后出现利润下降，A 为 23 / 46。两组比例接近。现有结果不足以把 C 的额外损失主要归因于利润反转。</p>
+<footer>以上窗口在观察回测结果后确定。利润检查按公司和财年去重，尚未获得下一份年报的记录不按利润下降处理。</footer></article>
+<article id="tests"><header><b>稳健性　/　参数与替代规则</b><span>项目三　·　V3　　04 / 04</span></header>
+<h2>回撤改善方向一致，收益改善依赖时期与持股数</h2>
+<p>比较 D 与 C，2018 年 8 月至 2021 年底的年化收益差为 -3.67 个百分点，2022 年起为 +6.37 个百分点。持股目标改为 30 只后，全期年化差转为负值。</p>
+@SENS@
+<small>表 5　年化收益差为 D 减 C，回撤改善为 C 减 D，均为百分点。按同一配置成对计算后取中位数，右侧按六条不同路径计数。零回收情景不改变主结论。</small>
+<h3>六条路径可能受同一段行情影响</h3>
+@UNC@
+<small>表 6　单位为百分点。同轮对两组日收益按连续 6 个自然月配对循环抽取，重复 2,000 次。区间均跨过零。使用固定历史路径，未重新选股。各路径共享公司与市场，不能把 6 / 6 当作未来胜率。</small>
+<h3>换掉部分规则，能解释多少差别？</h3>
+@SUPPORT@
+<small>表 7　E 只按估值分选股，F 将估值和质量各占一半，G 在 C 的候选中改用低波动筛选。F 和 G 期末各有一只股票未能卖出，按收盘估值。主配置 A 至 D 期末均无剩余持仓。</small>
+<p>C 相比不含增长的 F，年化只高 0.15 个百分点，最大回撤却加深 3.83 个百分点。低波动对照 G 的年化稍高于 D，最大回撤也更大。目前更适合将质量价值作为补充实验，保留低 PB 作为基准。</p>
+<footer>本次为看过 V2 后追加的探索检验。历史财务版本、单位标注及企业实际涉税比例未全部核实。AI 参与方案与权重建议、实现、核验和文稿整理。来源、授权边界及提问记录见随包文档。</footer></article>
+<script>
+const paths=@DATA@;
+const pick=id=>document.getElementById(id),plot=pick('plot'),switcher=pick('branch'),mode=pick('mode'),alt=pick('alt'),dates=paths.d;
+const palette={A:'#5b6b80',B:'#3253af',C:'#ba4a1f',D:'#00786d',G:'#7c4599'},labels={A:'低 PB',B:'低 PB + 地缘',C:'质量价值',D:'质量 + 地缘',G:'低波对照'};
+let cur=dates.indexOf('2024-02-05'),printing=false;
+function show(){
+const nav=!printing&&mode.value==='nav',branch=printing?'fn_d0_f0':switcher.value;
+const vis=alt.checked&&!printing?'ABCDG':'ABCD';
+let W=plot.clientWidth,H=plot.clientHeight,px=printing?3:2;
+if(W<50||H<50)return;
+plot.width=W*px;plot.height=H*px;let ctx=plot.getContext('2d');ctx.scale(px,px);ctx.font='12px Arial';
+const hi=nav?3:0,lo=nav?0:-.5,x=i=>40+(W-51)*i/(dates.length-1),y=v=>13+(H-40)*(hi-v)/(hi-lo);
+const stroke=(p,q,r,s,z,col)=>{ctx.beginPath();ctx.lineWidth=z;ctx.strokeStyle=col;ctx.moveTo(p,q);ctx.lineTo(r,s);ctx.stroke()};
+for(let j=0;j<=(nav?6:5);j++){
+ const n=nav?j/2:-j/10;ctx.fillStyle='#425a6a';ctx.textAlign='right';
+ ctx.fillText(nav?n.toFixed(1):Math.round(n*100)+'%',35,y(n)+4);
+ stroke(40,y(n),W-11,y(n),1,'#d7e3e6');
+}
+let last=-50;
+dates.forEach((d,i)=>{if((!i||d.slice(0,4)!==dates[i-1].slice(0,4))&&x(i)-last>36&&x(i)<W-17){
+ ctx.textAlign='center';ctx.fillText(d.slice(0,4),x(i),H-6);last=x(i)
+}});
+const read=[dates[cur]],lg=[];
+for (const k of vis){const arr=paths['BD'.includes(k)?k+'_'+branch:k];let high=1,at=0;
+ ctx.strokeStyle=palette[k];ctx.lineWidth='CD'.includes(k)?1.8:1.25;ctx.beginPath();
+ arr.forEach((a,i)=>{high=Math.max(high,a);const point=nav?a:a/high-1;
+ if(i===cur)at=point;if(!i)ctx.moveTo(x(i),y(point));else ctx.lineTo(x(i),y(point))});ctx.stroke();
+ lg.push('<b style="color:'+palette[k]+'">'+k+' '+labels[k]+'</b>');
+ read.push(k+' '+(nav?at.toFixed(3):(100*at).toFixed(2)+'%'))
+}
+if(!printing)stroke(x(cur),13,x(cur),H-27,1,'#728c9f');
+pick('legend').innerHTML=lg.join('');pick('readout').textContent=read.join('　');
+}
+plot.onpointermove=e=>{cur=Math.max(0,Math.min(dates.length-1,Math.round((e.offsetX-40)/(plot.clientWidth-51)*(dates.length-1))));show()};
+plot.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cur=Math.min(dates.length-1,Math.max(0,cur+(e.key==='ArrowLeft'?-1:1)));show()}};
+for(const e of [mode,alt,switcher])e.onchange=show;
+window.addEventListener('resize',show);
+window.addEventListener('beforeprint',()=>{printing=true;show()});
+window.addEventListener('afterprint',()=>{printing=false;show()});
+show()
+</script></body></html>
