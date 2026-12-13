@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-13T07:57:28.026671+00:00",
+  "protocol": "1ede04f59bbe255c84a6756056935d8b364665fa6670ed836e08529a3c57e5e9",
+  "engine": "88a1a23290f2c389e581ad7542827bd1bb59a619576c0e1c0965f8d961c26f55",
+  "paths": {
+    "obs": "v2_step2_20261211/monthly_financial/data/financial_report_observations.parquet",
+    "e": "v2_step45_refresh_20261213/extended/stage5/eligibility.parquet",
+    "targets2": "v2_step45_refresh_20261213/extended/stage5/targets.parquet",
+    "daily2": "v2_step45_refresh_20261213/extended/stage5/daily_nav.parquet",
+    "risk": "v2_step3_refresh_20261213/expanded/proxy_with_originals.parquet",
+    "limits": "v2_step45_refresh_20261213/market_extended/daily_constraints.parquet",
+    "flags": "v2_step2_20261211/daily_universe/data/daily_universe_observed_flags.parquet",
+    "calendar": "v2_step2_20261211/daily_universe/data/csi300_calendar.parquet"
+  },
+  "sha256": {
+    "obs": "ad21524d9ca69ecaa89652d567812ae6aa5905e68fe7c2a71e51d51b2da029db",
+    "e": "9fa892557e40b18ab13579c8a0622840c580ce93b917063bec5d59e38fb4abfd",
+    "targets2": "470da71d22964cb9118e758b2994570e30c8930b47223f6ead90ba5669d00441",
+    "daily2": "75b29961de55f54986dad6b74d24e015f3bad1626482f85a3052feb568b842f4",
+    "risk": "c1e545f57c378874016445792c712ac4389456e372f75ad07c0f9b4f1c698675",
+    "limits": "0ca13be4caa7b4f818af171ec64b5f6a7f9eb525c775544f07830e0f8b061262",
+    "flags": "5db31445e5fbddb09cfbc947a7797e813defb2018fb36df7ed170b2555074c69",
+    "calendar": "54e9fd5dd0a38456ef58262aa2f3ad13f78f8aebfb37b76646637a831e579831"
+  },
+  "strict_PIT": false,
+  "formal_GE": false
+}
