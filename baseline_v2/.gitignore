@@ -1,0 +1,10 @@
+__pycache__/
+build/
+*.parquet
+*.zip
+.env
+*.xlsx
+*.xls
+*.csv.gz
+*.duckdb
+private/

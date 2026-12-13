@@ -1,0 +1,2 @@
+# Standard library for reproduce.py. Optional for bootstrap.py only.
+numpy>=2,<3
