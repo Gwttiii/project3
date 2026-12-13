@@ -1,0 +1,16 @@
+{
+  "bootstrap.csv": "74f17615bbb300878eabe7e8a6c05f884db5dc0f9e7a3fe290ac7147f92d181f",
+  "C_industry.csv": "ec9658968a188c91bd9bec6fb2b82897ff9ea1f41f328d0c27a879718fc9d433",
+  "comparisons.csv": "7b32b77365a6f2f65d5f4abc5d55169fe3b8becf69528c01365888a0167098d5",
+  "coverage.csv": "62a42f9ac3db657c76d002e0163d961d4e0468d666bdda3e332fb115c8bff42c",
+  "group_profiles.csv": "e1b0260e06f16f9c70a5d3ae5655dde9c6f136cc8812992dd659ebb60d505dc7",
+  "metrics.csv": "6af64f37cea1ba4aa9ba3f8d84fc903971bcda31747750b5d3e1fd028a97e775",
+  "nav.csv": "3581e4167095cec83cca28f9b928d59d41f88ecfcfcf8b7bc22b60939905c68a",
+  "next_year.csv": "33c75bd67edfa4dec90bbd2939c6566dfe367e1dd5e13b52bb1c5bbc43f08d79",
+  "profiles.csv": "b34cba4be9dcf23dca681daf8b7772d63f57847bc4466be4e2cd1656d0789bf3",
+  "profit_followup.csv": "f8cf706af9048dfd3f23f1eb69df390523399f17bbaeaffc037e1d06d04f91e0",
+  "strategy_profiles.csv": "c9bc2c9737decd1a621a61f1f647410dcd2c7ecd71c2b5b2e9c1eff477dea633",
+  "summary.csv": "5343e313002efe479b7f80f1443ec4bf55bf42499cee4af8fc40d8a3574dd5fd",
+  "trading.csv": "271922d9b04387f4ec7fa116295a637cb47218e22019a22ebfcbf4fb9137525c",
+  "window_compare.csv": "857ecaf51a81998071a14b2c745315d20f07b8d0fb0263fc2b5f865478045d57"
+}
